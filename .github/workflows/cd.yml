@@ -1,0 +1,29 @@
+name: CD 
+on:
+  push:
+    branches: [ "main" ]
+  # Bisa juga lu tambahin workflow_dispatch biar bisa diklik manual di GitHub
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: self-hosted # Pake runner lu sendiri (BENN)
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Deploy with Docker Compose
+        run: |
+          # Masuk ke folder project lu (SESUAIKAN PATH-NYA!)
+          cd C:\project bioskop\bioskop
+          
+          # Matiin container lama
+          docker compose down
+          
+          # Build ulang dan jalanin
+          docker compose up -d --build
+          
+      - name: Verify Container
+        run: |
+          docker compose ps

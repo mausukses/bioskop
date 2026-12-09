@@ -1,0 +1,25 @@
+name: CI - Test & Lint
+
+on:
+  push:
+    branches: [ "main", "feature-login" ] # Ngecek branch ini
+  pull_request:
+    branches: [ "main" ] # Wajib lulus CI kalau mau merge ke main
+
+jobs:
+  test:
+    runs-on: ubuntu-latest 
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          extensions: mysqli, pdo, pdo_mysql
+
+      - name: Check PHP Syntax (Lint)
+        run: |
+          find . -name "*.php" -print0 | xargs -0 -n1 -P8 php -l
