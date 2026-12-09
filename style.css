@@ -1,0 +1,673 @@
+
+/* === RESET & VARIABEL === */
+:root {
+    --bg-dark: #0f172a;
+    --bg-card: #1e293b;
+    --bg-input: #334155;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --accent: #38bdf8;
+    --accent-hover: #0ea5e9;
+    --danger: #ef4444;
+    --success: #4ade80;
+    --border: #334155;
+    --radius: 12px;
+    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body.light-mode {
+    --bg-dark: #f1f5f9;
+    --bg-card: #ffffff;
+    --bg-input: #e2e8f0;
+    --text-main: #0f172a;
+    --text-muted: #64748b;
+    --border: #cbd5e1;
+    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    padding-bottom: 80px;
+    line-height: 1.5;
+}
+
+/* === HEADER (Search & Wilayah) === */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    background-color: var(--bg-card);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    gap: 15px;
+}
+
+.header .wilayah {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+}
+
+.header .wilayah select {
+    background: transparent;
+    color: var(--text-main);
+    border: none;
+    font-weight: 600;
+    font-size: 14px;
+    outline: none;
+    cursor: pointer;
+}
+
+.header .wilayah .kota-label {
+    font-size: 12px;
+    color: var(--accent);
+    font-weight: bold;
+}
+
+.header .search {
+    flex: 1;
+    max-width: 200px;
+}
+
+.header .search input {
+    width: 100%;
+    background-color: var(--bg-input);
+    border: 1px solid var(--border);
+    padding: 8px 15px;
+    border-radius: 20px;
+    color: var(--text-main);
+    outline: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.header .search input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.2);
+}
+
+/* === SECTION TITLE === */
+.section-title {
+    padding: 20px 20px 10px;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* === MOVIE GRID === */
+.movie-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 15px;
+    padding: 0 20px 20px;
+}
+
+.movie-card {
+    background-color: var(--bg-card);
+    border-radius: var(--radius);
+    overflow: hidden;
+    text-decoration: none;
+    color: var(--text-main);
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+.movie-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow);
+}
+
+.movie-card img {
+    width: 100%;
+    aspect-ratio: 2/3;
+    object-fit: cover;
+    border-bottom: 1px solid var(--border);
+}
+
+.movie-info {
+    padding: 12px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.movie-info h3 {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.movie-info p {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+/* === BANNER DETAIL FILM === */
+.banner {
+    position: relative;
+    height: 320px;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: flex-end;
+    padding: 20px;
+}
+
+.banner::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(to top, var(--bg-dark) 10%, transparent 80%);
+}
+
+.banner-content {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+}
+
+.banner-content h1 {
+    font-size: 24px;
+    font-weight: 800;
+    margin-bottom: 8px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+.banner-content p {
+    font-size: 14px;
+    color: var(--text-muted);
+    background: rgba(15, 23, 42, 0.6);
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 6px;
+    backdrop-filter: blur(4px);
+}
+
+/* === CINEMA CARD & SEAT GRID === */
+.cinema-card {
+    background-color: var(--bg-card);
+    margin: 15px 20px;
+    padding: 20px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+}
+
+.cinema-card h3 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.cinema-card .cinema-info {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.cinema-card .cinema-info .price {
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 14px;
+}
+
+/* Layar Bioskop */
+.screen-wrapper {
+    perspective: 500px;
+    margin-bottom: 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.screen {
+    width: 80%;
+    height: 8px;
+    background: linear-gradient(to bottom, rgba(56, 189, 248, 0.4), transparent);
+    border-radius: 50%;
+    box-shadow: 0 4px 20px rgba(56, 189, 248, 0.3);
+    margin-bottom: 5px;
+}
+
+.screen-text {
+    font-size: 10px;
+    color: var(--text-muted);
+    letter-spacing: 4px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+/* Grid Kursi */
+.seat-grid {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 6px;
+    margin-bottom: 20px;
+    justify-items: center;
+}
+
+.seat {
+    width: 100%;
+    aspect-ratio: 1;
+    max-width: 36px;
+    background-color: var(--bg-input);
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.seat:hover:not(.booked) {
+    background-color: #475569;
+    transform: scale(1.1);
+}
+
+.seat.selected {
+    background-color: var(--accent);
+    color: var(--bg-dark);
+    border-color: var(--accent);
+    box-shadow: 0 0 10px rgba(56, 189, 248, 0.5);
+}
+
+.seat.booked {
+    background-color: transparent;
+    border: 1px dashed #475569;
+    color: #475569;
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+/* Form Booking */
+.booking-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.booking-form .row {
+    display: flex;
+    gap: 15px;
+}
+
+.booking-form .col {
+    flex: 1;
+}
+
+.booking-form label {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 5px;
+    display: block;
+}
+
+.booking-form input, .booking-form select {
+    width: 100%;
+    padding: 10px;
+    background-color: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text-main);
+    outline: none;
+    font-size: 14px;
+}
+
+.booking-form input:focus, .booking-form select:focus {
+    border-color: var(--accent);
+}
+
+.btn-primary {
+    background: var(--accent);
+    color: var(--bg-dark);
+    border: none;
+    padding: 14px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.2s;
+    width: 100%;
+    margin-top: 10px;
+    box-shadow: 0 4px 15px rgba(56, 189, 248, 0.3);
+}
+
+.btn-primary:hover {
+    background: var(--accent-hover);
+    transform: translateY(-2px);
+}
+
+/* Info Kursi Dipilih */
+.selected-info {
+    background: rgba(56, 189, 248, 0.1);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    padding: 10px 15px;
+    border-radius: 8px;
+    font-size: 14px;
+    margin-bottom: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.selected-info strong {
+    color: var(--accent);
+}
+
+/* === CARD UMUM (Orders, Promo, Profile) === */
+.card {
+    background-color: var(--bg-card);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin: 0 20px 15px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.card-title {
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.card-subtitle {
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+.badge {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.badge-success {
+    background: rgba(74, 222, 128, 0.1);
+    color: var(--success);
+    border: 1px solid rgba(74, 222, 128, 0.3);
+}
+
+/* Promo Card Gradient */
+.promo-card {
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    border: 1px solid var(--border);
+    border-left: 5px solid var(--accent);
+    padding: 20px;
+    border-radius: var(--radius);
+    margin-bottom: 15px;
+    position: relative;
+    overflow: hidden;
+}
+
+.promo-card::after {
+    content: '🎁';
+    position: absolute;
+    right: -10px;
+    bottom: -20px;
+    font-size: 80px;
+    opacity: 0.05;
+    transform: rotate(-15deg);
+}
+
+.promo-code {
+    background: rgba(56, 189, 248, 0.1);
+    color: var(--accent);
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    display: inline-block;
+    margin-top: 10px;
+    border: 1px dashed var(--accent);
+}
+
+/* Voucher Card (Tiket) */
+.voucher-ticket {
+    background: linear-gradient(135deg, #38bdf8, #818cf8);
+    color: var(--bg-dark);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 15px;
+    position: relative;
+    box-shadow: 0 10px 20px rgba(56, 189, 248, 0.2);
+}
+
+.voucher-ticket::before, .voucher-ticket::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 20px;
+    height: 20px;
+    background-color: var(--bg-dark);
+    border-radius: 50%;
+    transform: translateY(-50%);
+}
+
+.voucher-ticket::before {
+    left: -10px;
+}
+
+.voucher-ticket::after {
+    right: -10px;
+}
+
+/* Profile Avatar */
+.profile-header {
+    text-align: center;
+    padding: 30px 20px;
+}
+
+.profile-avatar {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    border: 3px solid var(--accent);
+    object-fit: cover;
+    margin-bottom: 15px;
+    background: var(--bg-input);
+}
+
+.profile-name {
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.profile-email {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+}
+
+/* === BOTTOM NAVBAR === */
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background-color: var(--bg-card);
+    display: flex;
+    justify-content: space-around;
+    padding: 12px 0;
+    border-top: 1px solid var(--border);
+    z-index: 100;
+    box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.bottom-nav a {
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 11px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    transition: 0.2s;
+    position: relative;
+    padding: 5px 15px;
+    border-radius: 10px;
+}
+
+.bottom-nav a:hover {
+    color: var(--text-main);
+}
+
+.bottom-nav a.active {
+    color: var(--accent);
+}
+
+.bottom-nav a.active::before {
+    content: '';
+    position: absolute;
+    top: -13px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 20px;
+    height: 3px;
+    background: var(--accent);
+    border-radius: 0 0 5px 5px;
+}
+
+.bottom-nav .icon {
+    font-size: 20px;
+    margin-bottom: 2px;
+}
+
+/* === RESPONSIVE (LAPTOP/DESKTOP) === */
+@media (min-width: 768px) {
+    body {
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .movie-grid {
+        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    }
+
+    .banner {
+        height: 400px;
+    }
+
+    .seat-grid {
+        grid-template-columns: repeat(10, 1fr);
+    }
+
+    /* Lebih lebar di desktop */
+    .bottom-nav {
+        max-width: 1200px;
+        left: 50%;
+        transform: translateX(-50%);
+        border-left: 1px solid var(--border);
+        border-right: 1px solid var(--border);
+    }
+}
+
+/* === UTILITY CLASSES === */
+.text-center {
+    text-align: center;
+}
+
+.mt-2 {
+    margin-top: 10px;
+}
+
+.mt-4 {
+    margin-top: 20px;
+}
+
+.mb-2 {
+    margin-bottom: 10px;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--text-muted);
+}
+
+.empty-state .icon {
+    font-size: 50px;
+    margin-bottom: 15px;
+    opacity: 0.5;
+}
+
+/* --- FIX DROPDOWN LOKASI BIAR KELIATAN --- */
+.wilayah select {
+    background-color: var(--bg-card) !important;
+    color: var(--text-main) !important;
+    border: 1px solid var(--border) !important;
+    padding: 4px 8px;
+    border-radius: 5px;
+    outline: none;
+}
+
+/* Biar pas di klik, list pilihan kotanya juga ikut tema */
+.wilayah select option {
+    background-color: var(--bg-card);
+    color: var(--text-main);
+}
+
+/* --- TOMBOL BACK GLOBAL --- */
+.btn-back-global {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background-color: var(--bg-input);
+    color: var(--text-main);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    text-decoration: none;
+    font-size: 20px;
+    font-weight: bold;
+    margin-right: 15px;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.btn-back-global:hover {
+    background-color: var(--accent);
+    color: var(--bg-dark);
+    border-color: var(--accent);
+    transform: translateX(-3px); /* Efek geser dikit pas di-hover */
+}
