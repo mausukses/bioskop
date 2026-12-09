@@ -107,6 +107,10 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                 <div class="auth-link">
                     Belum punya akun? <a href="register.php">Daftar Sekarang</a>
                 </div>
+                <div style="text-align: right; margin-bottom: 15px;">
+                    <a href="forgot_password.php"
+                        style="font-size: 13px; color: var(--accent); text-decoration: none;">Lupa Password?</a>
+                </div>
             </div>
         </div>
     </div>
